@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e9f8ff">
+  <title>ماهی کوچولوی رنگارنگ | بازی ریاضی پایه اول</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="hero">
+      <div class="bubble b1"></div><div class="bubble b2"></div>
+      <div class="brand">🐠 دنیای شاد ریاضی</div>
+      <h1>ماهی کوچولوی رنگارنگ</h1>
+      <p>جواب درست را پیدا کن و با رنگ‌آمیزی، ماهی‌ات را زیباتر کن!</p>
+      <div class="wave">〰️ 〰️ 〰️ 〰️ 〰️</div>
+    </header>
+
+    <section class="dashboard" aria-label="وضعیت بازی">
+      <div class="stat"><span class="stat-icon">⭐</span><div><small>امتیاز</small><strong id="score">۰</strong></div></div>
+      <div class="stat"><span class="stat-icon">🎨</span><div><small>رنگ‌آمیزی</small><strong id="done">۰ از ۲۱</strong></div></div>
+      <div class="stat"><span class="stat-icon">💖</span><div><small>پاسخ درست</small><strong id="correct">۰</strong></div></div>
+    </section>
+
+    <div class="progress-wrap"><div class="progress-track"><div id="progress" class="progress"></div></div></div>
+
+    <section class="game-grid">
+      <article class="fish-card">
+        <div class="section-title"><span>🫧</span><h2>ماهی تو</h2><span class="hint">هر جواب درست، یک قسمت را رنگی می‌کند!</span></div>
+        <div class="fish-stage">
+          <svg id="fish" viewBox="0 0 620 360" role="img" aria-label="تصویر ماهی با ۲۱ قسمت رنگ‌آمیزی‌شدنی">
+            <defs>
+              <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e7faff"/><stop offset="1" stop-color="#bcefff"/></linearGradient>
+              <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="7" stdDeviation="5" flood-color="#3c9fba" flood-opacity=".2"/></filter>
+            </defs>
+            <rect x="8" y="8" width="604" height="344" rx="28" fill="url(#water)"/>
+            <g fill="none" stroke="#fff" stroke-width="5" opacity=".8"><circle cx="70" cy="72" r="13"/><circle cx="105" cy="112" r="7"/><circle cx="535" cy="80" r="15"/><circle cx="500" cy="120" r="7"/><circle cx="75" cy="270" r="9"/></g>
+            <g filter="url(#shadow)" stroke="#27657b" stroke-width="5" stroke-linejoin="round">
+              <path id="tail" d="M142 180 L55 105 Q68 180 55 255 Z" fill="#fff5c9"/>
+              <path id="topfin" d="M235 95 Q305 20 390 99 Q320 111 235 95Z" fill="#fff5c9"/>
+              <path id="bottomfin" d="M240 253 Q310 326 390 253 Q310 263 240 253Z" fill="#fff5c9"/>
+              <path id="body" d="M115 180 C125 88 250 65 390 92 C480 110 520 145 535 180 C520 220 480 255 390 268 C250 295 125 272 115 180Z" fill="#fff"/>
+              <path id="fin1" d="M275 118 Q350 145 365 178 Q315 173 275 118Z" fill="#fff5c9"/>
+              <path id="fin2" d="M275 242 Q350 215 365 182 Q315 187 275 242Z" fill="#fff5c9"/>
+              <path id="scale1" d="M175 130 Q210 105 245 130 Q210 155 175 130Z" fill="#fff5c9"/>
+              <path id="scale2" d="M225 105 Q260 80 295 105 Q260 130 225 105Z" fill="#fff5c9"/>
+              <path id="scale3" d="M300 100 Q335 77 370 105 Q335 128 300 100Z" fill="#fff5c9"/>
+              <path id="scale4" d="M370 112 Q405 93 440 123 Q405 145 370 112Z" fill="#fff5c9"/>
+              <path id="scale5" d="M420 145 Q455 130 480 160 Q450 180 420 145Z" fill="#fff5c9"/>
+              <path id="scale6" d="M175 180 Q210 155 245 180 Q210 205 175 180Z" fill="#fff5c9"/>
+              <path id="scale7" d="M235 165 Q270 140 305 165 Q270 190 235 165Z" fill="#fff5c9"/>
+              <path id="scale8" d="M305 160 Q340 137 375 163 Q340 187 305 160Z" fill="#fff5c9"/>
+              <path id="scale9" d="M375 180 Q410 155 445 180 Q410 205 375 180Z" fill="#fff5c9"/>
+              <path id="scale10" d="M175 230 Q210 205 245 230 Q210 255 175 230Z" fill="#fff5c9"/>
+              <path id="scale11" d="M235 220 Q270 195 305 220 Q270 245 235 220Z" fill="#fff5c9"/>
+              <path id="scale12" d="M305 225 Q340 200 375 225 Q340 250 305 225Z" fill="#fff5c9"/>
+              <path id="scale13" d="M375 235 Q410 210 445 235 Q410 260 375 235Z" fill="#fff5c9"/>
+              <path id="scale14" d="M205 155 Q240 132 275 155 Q240 178 205 155Z" fill="#fff5c9"/>
+              <path id="scale15" d="M205 205 Q240 182 275 205 Q240 228 205 205Z" fill="#fff5c9"/>
+            </g>
+            <circle cx="475" cy="157" r="10" fill="#183c50"/><circle cx="478" cy="153" r="3" fill="#fff"/>
+            <path d="M500 197 Q515 208 528 196" fill="none" stroke="#a34e58" stroke-width="4" stroke-linecap="round"/>
+            <g fill="#fff" opacity=".9"><path d="M125 305 q10 -22 20 0 q10 -22 20 0Z"/><path d="M520 300 q10 -22 20 0 q10 -22 20 0Z"/></g>
+          </svg>
+          <div class="fish-caption" id="fishCaption">ماهی کوچولو منتظر رنگ‌های قشنگ توست!</div>
+        </div>
+        <div class="legend"><span>راهنمای رنگ‌ها</span><div id="legend" class="legend-colors"></div></div>
+      </article>
+
+      <article class="quiz-card">
+        <div class="section-title"><span>🧠</span><h2>وقت حل مسئله!</h2></div>
+        <div class="question-label">حاصل عبارت زیر چند می‌شود؟</div>
+        <div class="equation" id="equation" aria-live="polite">۳ + ۲ = ؟</div>
+        <div class="answers" id="answers"></div>
+        <div id="feedback" class="feedback" aria-live="polite">یکی از جواب‌ها را انتخاب کن 😊</div>
+        <div class="quiz-footer">
+          <button id="speak" class="soft-btn" type="button">🔊 خواندن سؤال</button>
+          <button id="restart" class="restart-btn" type="button">↻ شروع دوباره</button>
+        </div>
+        <div class="tip">💡 اگر اشتباه کنی، می‌توانی دوباره تلاش کنی.</div>
+      </article>
+    </section>
+
+    <section id="finish" class="finish hidden">
+      <div class="trophy">🏆</div><h2>آفرین هنرمند کوچولو!</h2>
+      <p>تو همه‌ی تمرین‌ها را حل کردی و ماهی زیبایت را رنگ‌آمیزی کردی.</p>
+      <button id="playAgain" type="button">🎉 بازی دوباره</button>
+    </section>
+    <footer>ساخته‌شده برای یادگیری شاد ریاضی پایه اول <span>🌈🐬</span></footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
